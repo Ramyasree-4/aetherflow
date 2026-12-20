@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+pydantic-settings
+sqlalchemy
+alembic
+psycopg[binary]
+python-jose[cryptography]
+argon2-cffi
+python-multipart
+email-validator
+google-genai
+langgraph
+langchain
+langchain-google-genai
+sentence-transformers
+pypdf
+pytest
