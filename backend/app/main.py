@@ -1,7 +1,9 @@
+
 from sqlalchemy import text
 from app.db.session import engine
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from app.api.agent import router as agent_router
 
 app = FastAPI(
     title="AETHERFLOW API",
@@ -19,6 +21,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Register AI Agent API
+app.include_router(agent_router)
 
 
 @app.get("/")
@@ -38,8 +43,13 @@ async def health_check():
         "service": "aetherflow-backend",
     }
 
+
 @app.get("/db-check")
 def database_check():
     with engine.connect() as connection:
         connection.execute(text("SELECT 1"))
-    return {"database": "connected", "status": "success"}
+
+    return {
+        "database": "connected",
+        "status": "success",
+    }
